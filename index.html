@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turneringsschema</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9917;</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <span class="logo">&#9917;</span>
+                <div>
+                    <h1>Turneringsschema</h1>
+                    <p class="subtitle">Skapa rättvisa spelscheman för din fotbollsturnering</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="config-section">
+            <div class="config-grid">
+                <!-- Turneringsinfo -->
+                <div class="config-card">
+                    <h2>Turneringsinfo</h2>
+                    <div class="form-group">
+                        <label for="tournamentName">Turneringsnamn <span class="optional">(valfritt)</span></label>
+                        <input type="text" id="tournamentName" placeholder="t.ex. Vår-Cupen 2026">
+                    </div>
+                    <div class="form-group">
+                        <label for="tournamentDate">Datum <span class="optional">(valfritt)</span></label>
+                        <input type="date" id="tournamentDate">
+                    </div>
+                </div>
+
+                <!-- Lag & Planer -->
+                <div class="config-card">
+                    <h2>Lag &amp; Planer</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="numTeams">Antal lag</label>
+                            <input type="number" id="numTeams" min="2" max="30" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="numPitches">Antal planer</label>
+                            <input type="number" id="numPitches" min="1" max="10" value="2">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Matchtider -->
+                <div class="config-card">
+                    <h2>Matchtider</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="matchDuration">Matchlängd <span class="unit">(min)</span></label>
+                            <input type="number" id="matchDuration" min="5" max="120" value="30">
+                        </div>
+                        <div class="form-group">
+                            <label for="bufferTime">Paus mellan matcher <span class="unit">(min)</span></label>
+                            <input type="number" id="bufferTime" min="0" max="60" value="10">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="startTime">Första match startar</label>
+                        <input type="time" id="startTime" value="09:00">
+                    </div>
+                </div>
+
+                <!-- Pauser -->
+                <div class="config-card">
+                    <h2>Pauser</h2>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="lunchEnabled" checked>
+                            <span>Lunchpaus</span>
+                        </label>
+                    </div>
+                    <div id="lunchOptions">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="lunchDuration">Längd <span class="unit">(min)</span></label>
+                                <input type="number" id="lunchDuration" min="15" max="120" value="60">
+                            </div>
+                            <div class="form-group">
+                                <label for="lunchTiming">När</label>
+                                <select id="lunchTiming">
+                                    <option value="auto">Automatiskt (mitten)</option>
+                                    <option value="time">Vid specifik tid</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" id="lunchTimeGroup" style="display:none">
+                            <label for="lunchTime">Lunchtid</label>
+                            <input type="time" id="lunchTime" value="12:00">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lagnamn -->
+            <div class="config-card team-names-card">
+                <div class="card-header-toggle" id="teamNamesToggle">
+                    <h2>Lagnamn</h2>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="customNames">
+                        <span>Egna lagnamn</span>
+                    </label>
+                </div>
+                <div id="teamNamesContainer" class="team-names-grid" style="display:none">
+                </div>
+            </div>
+
+            <!-- Uppskattning -->
+            <div class="estimate-bar" id="estimateBar">
+                <div class="estimate-content">
+                    <span id="estimateText"></span>
+                </div>
+            </div>
+
+            <button id="generateBtn" class="generate-btn">
+                Skapa schema &#9917;
+            </button>
+        </section>
+
+        <!-- Resultat -->
+        <section id="results" class="results-section" style="display:none">
+            <div id="summary" class="summary-grid"></div>
+
+            <div class="view-tabs">
+                <button class="tab active" data-view="master">Hela schemat</button>
+                <button class="tab" data-view="teams">Per lag</button>
+                <button class="tab" data-view="pitches">Per plan</button>
+            </div>
+
+            <div id="masterView" class="view"></div>
+            <div id="teamsView" class="view" style="display:none"></div>
+            <div id="pitchesView" class="view" style="display:none"></div>
+
+            <div class="action-bar">
+                <button id="printBtn" class="action-btn print-btn" onclick="window.print()">Skriv ut schema</button>
+                <button id="backToTopBtn" class="action-btn" onclick="document.querySelector('.config-section').scrollIntoView({behavior:'smooth'})">Tillbaka till inställningar</button>
+            </div>
+        </section>
+
+        <footer>
+            <p>Skapad med &#9917; för fotbollstränare överallt</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
